@@ -7,9 +7,18 @@ description: Hunt for UI/UX bugs in an Android or Android TV app by driving seve
 
 Find UI/UX bugs and prove them. Don't fix anything unless the user asks.
 
-Arguments, all optional: device (`phone` | `tablet` | `tv`; default `tv` for an Android TV app, otherwise `tablet`), instances (default 2, max 4), area or flows, branch (default: the project's main development branch).
+Arguments, all optional and in any order: device (`phone` | `tablet` | `androidtv`, also written `tv`; default `androidtv` for an Android TV app, otherwise `tablet`), instances (default 2, max 4), area or flows, branch (default: the project's main development branch).
 
 A bare number is the number of instances: `/nddung-bug-hunt 3` starts three. Without one, use 2. Don't ask about arguments; use the defaults and start.
+
+Recommended prompts:
+
+```text
+/nddung-bug-hunt 4 phone
+/nddung-bug-hunt 4 tablet
+/nddung-bug-hunt 4 androidtv
+/nddung-bug-hunt 2 phone search
+```
 
 Keep the APK copy, screenshots and notes in the session scratchpad, called `$HUNT_OUT` below.
 
@@ -76,7 +85,7 @@ It sends the commands, takes a screenshot, and prints the file and the scale fac
 
 ### Android TV
 
-- Start with `--device tv`. A TV app usually has no normal launcher screen, so apksim stops with "no launcher activity". Add `--activity <applicationId>/<full class name>`, using the activity marked `LEANBACK_LAUNCHER` in the manifest.
+- For `androidtv`, start with `--device tv`. A TV app usually has no normal launcher screen, so apksim stops with "no launcher activity". Add `--activity <applicationId>/<full class name>`, using the activity marked `LEANBACK_LAUNCHER` in the manifest.
 - Use the remote, not taps: `key DPAD_UP|DPAD_DOWN|DPAD_LEFT|DPAD_RIGHT [count]`, `key DPAD_CENTER` and `back`. Look at which item has focus before pressing `DPAD_CENTER`.
 - Skip the rotation checks. Check focus instead: is it always visible, does it move where you'd expect, can it get stuck, and does it return to the same item after `back`?
 

@@ -20,13 +20,15 @@ git clone https://github.com/nddung1508/nddung-bug-hunt.git ~/.claude/skills/ndd
 
 Run it inside your Android project, once there is a working debug build:
 
-```text
-/nddung-bug-hunt
-/nddung-bug-hunt 3
-/nddung-bug-hunt phone 3 search
-```
+| Prompt | What it does |
+| --- | --- |
+| `/nddung-bug-hunt 4 phone` | Four phone windows |
+| `/nddung-bug-hunt 4 tablet` | Four tablet windows, rotation included |
+| `/nddung-bug-hunt 4 androidtv` | Four Android TV windows, driven with the remote |
+| `/nddung-bug-hunt 2 phone search` | Two phone windows, search only |
+| `/nddung-bug-hunt` | Two windows: Android TV for a TV app, tablet for any other |
 
-The number is how many windows to open: 2 if you leave it out, 4 at most. You can also name the device (`phone`, `tablet` or `tv`), the area to look at, and the branch.
+The number is how many windows to open: 2 if you leave it out, 4 at most. You can also name the branch. The order doesn't matter.
 
 ## What it checks
 
